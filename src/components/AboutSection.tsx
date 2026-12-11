@@ -75,7 +75,7 @@ const SKILL_GROUPS = [
 
 const CERTIFICATIONS = [
   {
-    issuer: "Base Community",
+    issuer: "Base",
     title: "Base Community Townhall Certificate",
     detail:
       "Participated in blockchain-focused discussions covering transparency, accountability, and public ledger systems in the digital space.",
@@ -85,6 +85,12 @@ const CERTIFICATIONS = [
     title: "Hardening SQL: Cybersecurity Strategies for Safer Databases",
     detail:
       "Completed training focused on SQL injection mitigation and database cybersecurity best practices.",
+  },
+  {
+    issuer: "NVIDIA",
+    title: "Hardening SQL: Cybersecurity Strategies for Safer Databases",
+    detail:
+      "Emphasized staying updated on Machine Learning, Automotive Vehicles, and Embedded Systems (Internet of Things).",
   },
 ];
 
@@ -238,7 +244,7 @@ export default function AboutSection() {
             Certifications
           </span>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {CERTIFICATIONS.map((cert) => (
               <div
                 key={cert.title}
