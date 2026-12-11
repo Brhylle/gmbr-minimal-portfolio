@@ -24,6 +24,17 @@ const FEATURED_PORTFOLIO = {
 const PROJECTS = [
   {
     index: "02",
+    title: "Fun & Interactive Valentine Greetings",
+    subtitle: "Fullstack Developer",
+    description:
+      "An interactive Valentine's Day love story timeline and memory experience crafted with Next.js, Radix UI, Tailwind CSS, and celebratory micro-interactions.",
+    image: "/projects/tmb_gmbrlogo.png",
+    tags: ["Next.js", "React", "TypeScript", "TailwindCSS"],
+    github: null,
+    live: "https://clayandgmhvd2026.vercel.app/",
+  },
+  {
+    index: "03",
     title: "Aquagrade",
     subtitle: "Junior Software Engineer · MLE · Data Governance",
     description:
@@ -34,7 +45,7 @@ const PROJECTS = [
     live: null,
   },
   {
-    index: "03",
+    index: "04",
     title: "BitGyeol (빛결)",
     subtitle: "IoT & Embedded Robotics",
     description:
@@ -45,7 +56,7 @@ const PROJECTS = [
     live: null,
   },
   {
-    index: "04",
+    index: "05",
     title: "ChuuPurple",
     subtitle: "Frontend UI/UX Showcase",
     description:
@@ -56,7 +67,7 @@ const PROJECTS = [
     live: "https://chuupurple.vercel.app/",
   },
   {
-    index: "05",
+    index: "06",
     title: "CPU Scheduling Calculator",
     subtitle: "Interactive Systems Tool",
     description:
