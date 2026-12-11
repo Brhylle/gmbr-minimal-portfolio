@@ -10,23 +10,23 @@ const EXPERIENCES = [
       "Annotate and narrate multi-viewpoint robotic teleoperation datasets to train Vision-Language-Action (VLA) models using frame-accurate temporal segmentation (mm:ss:ms).",
       "Implemented a 15-minute micro-pacing and forecasting workflow that boosted hourly output by ~60%—scaling from 28–33 to 46–52 markers/hr (surpassing the 40/hr target) while maintaining 93.34% QA accuracy.",
     ],
-    technologies: ["AI Ops", "VLA Datasets", "Temporal Annotation", "Human-in-the-Loop QA", "Robotics"],
+    technologies: ["AI Ops", "VLA Datasets", "Temporal Annotation", "Human-in-the-Loop QA", "Robotics", "Rippling"],
   },
   {
     title: "Customer Service Representative",
-    company: "IntouchCX",
+    company: "IntouchCX · Manila, PH",
     period: "Feb 2026 — Sep 2026",
     current: false,
     highlights: [
       "Handled 2,100+ customer interactions with a 94% first-call resolution rate, 4.75 CSAT, and 4.7 ease-of-handling rating.",
       "Troubleshot and resolved 23 of 25 peer network issues (92% success rate), maintaining uninterrupted connectivity for colleagues.",
     ],
-    technologies: ["Technical Troubleshooting", "Client Operations", "Scheduling"],
+    technologies: ["Technical Troubleshooting", "Client Operations", "Scheduling", "Slack"],
   },
   {
     title: "Customer Service Advisor",
-    company: "Concentrix CVG",
-    period: "Jul 2024 — Feb 2026",
+    company: "Concentrix CVG · Manila, PH",
+    period: "Jul 2025 — Feb 2026",
     current: false,
     highlights: [
       "Managed 5,067 domestic and international voice and non-voice inquiries on a high-volume travel account, achieving 91.17% Q6 CSAT.",
@@ -36,7 +36,7 @@ const EXPERIENCES = [
   },
   {
     title: "Associate Project Lead",
-    company: "RTU Boni Campus — MISO",
+    company: "RTU Boni Campus · Manila, PH",
     period: "Mar 2025 — May 2025",
     current: false,
     highlights: [
