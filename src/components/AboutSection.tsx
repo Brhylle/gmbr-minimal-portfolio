@@ -54,6 +54,8 @@ const SKILL_GROUPS = [
       "Notion",
       "Trello",
       "Jira",
+      "Slack",
+      "Rippling",
     ],
   },
   {

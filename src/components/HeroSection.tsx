@@ -160,7 +160,7 @@ export default function HeroSection() {
             className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-brass" />
-            <span>Pasig, Philippines</span>
+            <span>Rizal, Philippines</span>
             <span className="text-border">/</span>
             <span>gmbr.dev</span>
           </div>
@@ -241,7 +241,7 @@ export default function HeroSection() {
                 Current
               </span>
               <span className="mt-0.5 block text-foreground/80">
-                AI Data Narrator · Physical Intelligence
+                Data Annotator · Physical Intelligence
               </span>
             </div>
           </div>
