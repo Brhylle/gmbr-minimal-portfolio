@@ -215,7 +215,7 @@ export default function HeroSection() {
             </a>
 
             <a
-              href="/projects/Dela_Cruz_Jheizon_Brhylle_Resume.pdf"
+              href="/projects/Resume 121126 - Dela Cruz, Jheizon Brhylle.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/50 px-6 py-3 text-sm font-medium text-foreground/90 transition-colors duration-200 hover:border-suit/50 hover:text-foreground"

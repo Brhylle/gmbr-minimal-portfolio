@@ -20,11 +20,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
+      className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled
           ? "border-b border-border/70 bg-background/80 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
-      }`}
+        }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a
@@ -46,7 +45,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="/projects/Dela_Cruz_Jheizon_Brhylle_Resume.pdf"
+            href="/projects/Resume 121126 - Dela Cruz, Jheizon Brhylle.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full border border-border px-3.5 py-1.5 font-mono text-[11px] text-foreground/90 transition-colors duration-200 hover:border-suit/60 hover:text-suit-light"
