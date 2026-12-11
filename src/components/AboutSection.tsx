@@ -180,7 +180,8 @@ export default function AboutSection() {
           >
             <div className="relative h-full min-h-[280px] overflow-hidden rounded-xl border border-border/70 bg-surface/40">
               <img
-                src="/portrait.jpg"
+                // sadasd
+                src="plp - Copy.jpeg"
                 alt="Editorial detail — steel-blue tailoring and brass watch"
                 loading="lazy"
                 className="h-full w-full object-cover object-[48%_64%] scale-[1.22] opacity-80 saturate-[0.88] transition-transform duration-700 hover:scale-[1.26]"
