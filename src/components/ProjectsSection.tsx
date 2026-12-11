@@ -1,19 +1,24 @@
 import { motion } from "motion/react";
 import { ArrowUpRight, Github } from "lucide-react";
 
+function getLivePreviewUrl(url: string) {
+  return `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=750`;
+}
+
 const FEATURED_PORTFOLIO = {
   index: "01",
   title: "gmbr.dev — Personal Web Portfolio",
   description:
     "Designed and engineered a high-performance minimal web portfolio focused on crisp typography, accessibility, and zero layout shift.",
   metrics: [
-    { label: "Performance", value: "95/100" },
+    { label: "Performance", value: "98/100" },
     { label: "Accessibility", value: "95/100" },
     { label: "Best Practices & SEO", value: "100/100" },
-    { label: "FCP / TBT / CLS", value: "1.7s · 0ms · 0" },
+    { label: "FCP / TBT / CLS", value: "1.9s · 0ms · 0.01" },
   ],
+  fallbackImage: "/portrait.jpg",
   tags: ["Astro", "React", "TailwindCSS", "Framer Motion", "Vercel"],
-  live: "https://gmbr-dev-pf.vercel.app",
+  live: "https://gmbr-minimal-portfolio.vercel.app/",
 };
 
 const PROJECTS = [
@@ -64,6 +69,10 @@ const PROJECTS = [
 ];
 
 export default function ProjectsSection() {
+  const flagshipThumbnail = FEATURED_PORTFOLIO.live
+    ? getLivePreviewUrl(FEATURED_PORTFOLIO.live)
+    : FEATURED_PORTFOLIO.fallbackImage;
+
   return (
     <section
       id="projects"
@@ -92,7 +101,7 @@ export default function ProjectsSection() {
           </p>
         </motion.div>
 
-        {/* Flagship spotlight: gmbr.dev with portrait editorial banner & Lighthouse metrics */}
+        {/* Flagship spotlight: gmbr.dev with live site preview & Lighthouse metrics */}
         <motion.article
           initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -100,21 +109,38 @@ export default function ProjectsSection() {
           transition={{ duration: 0.6 }}
           className="group mb-10 grid grid-cols-1 overflow-hidden rounded-xl border border-border/70 bg-surface/45 transition-colors duration-300 hover:border-suit/45 lg:grid-cols-12"
         >
-          <div className="relative min-h-[220px] overflow-hidden border-b border-border/60 bg-background lg:col-span-5 lg:border-b-0 lg:border-r">
+          <a
+            href={FEATURED_PORTFOLIO.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${FEATURED_PORTFOLIO.title} live website`}
+            className="relative block aspect-[16/10] overflow-hidden border-b border-border/60 bg-background lg:col-span-5 lg:aspect-auto lg:min-h-[260px] lg:border-b-0 lg:border-r"
+          >
             <img
-              src="/portrait.jpg"
-              alt="gmbr.dev visual identity portrait"
+              src={flagshipThumbnail}
+              alt={`${FEATURED_PORTFOLIO.title} live preview`}
               loading="lazy"
-              className="h-full w-full object-cover object-top opacity-75 saturate-[0.85] transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-90"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (!img.dataset.fallbackApplied) {
+                  img.dataset.fallbackApplied = "true";
+                  img.src = FEATURED_PORTFOLIO.fallbackImage;
+                }
+              }}
+              className="h-full w-full object-cover object-top opacity-90 saturate-[0.9] transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100 group-hover:saturate-100"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-background via-background/40 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-background/50 via-transparent to-transparent"
             />
-            <span className="absolute left-4 top-4 rounded-full border border-foreground/10 bg-background/75 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-md">
+            <span className="absolute left-4 top-4 rounded-full border border-foreground/10 bg-background/80 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-md">
               {FEATURED_PORTFOLIO.index} · Flagship
             </span>
-          </div>
+            <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-background/80 px-2.5 py-0.5 font-mono text-[10px] text-foreground/80 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+              Live Preview
+            </span>
+          </a>
 
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
             <div>
@@ -160,7 +186,7 @@ export default function ProjectsSection() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-border/50">
+            <div className="mt-6 flex flex-wrap gap-2 border-t border-border/50 pt-4">
               {FEATURED_PORTFOLIO.tags.map((tag) => (
                 <span
                   key={tag}
@@ -175,80 +201,121 @@ export default function ProjectsSection() {
 
         {/* 2-column project grid */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
-          {PROJECTS.map((project, idx) => (
-            <motion.article
-              key={project.title}
-              initial={{ opacity: 1, y: 0 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, delay: idx * 0.08 }}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border/70 bg-surface/40 transition-colors duration-300 hover:border-suit/40 hover:bg-surface/75"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-border/60 bg-background">
+          {PROJECTS.map((project, idx) => {
+            const thumbnailSrc = project.live
+              ? getLivePreviewUrl(project.live)
+              : project.image;
+
+            const thumbnailContent = (
+              <>
                 <img
-                  src={project.image}
-                  alt={project.title}
+                  src={thumbnailSrc}
+                  alt={
+                    project.live
+                      ? `${project.title} live website preview`
+                      : project.title
+                  }
                   loading="lazy"
-                  className="h-full w-full object-cover opacity-85 saturate-[0.75] transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-100 group-hover:saturate-100"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (project.live && !img.dataset.fallbackApplied) {
+                      img.dataset.fallbackApplied = "true";
+                      img.src = project.image;
+                    }
+                  }}
+                  className="h-full w-full object-cover object-top opacity-85 saturate-[0.82] transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-100 group-hover:saturate-100"
                 />
-                <span className="absolute left-4 top-4 rounded-full border border-foreground/10 bg-background/75 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-md">
+                <span className="absolute left-4 top-4 rounded-full border border-foreground/10 bg-background/80 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-md">
                   {project.index}
                 </span>
-              </div>
+                {project.live && (
+                  <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-background/80 px-2.5 py-0.5 font-mono text-[10px] text-foreground/80 backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+                    Live Preview
+                  </span>
+                )}
+              </>
+            );
 
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="font-mono text-[10px] text-suit">
-                      {project.subtitle}
-                    </span>
-                    <h3 className="mt-1 text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-suit-light">
-                      {project.title}
-                    </h3>
+            return (
+              <motion.article
+                key={project.title}
+                initial={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.55, delay: idx * 0.08 }}
+                className="group flex flex-col overflow-hidden rounded-xl border border-border/70 bg-surface/40 transition-colors duration-300 hover:border-suit/40 hover:bg-surface/75"
+              >
+                {project.live ? (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title} live website`}
+                    className="relative block aspect-[16/10] overflow-hidden border-b border-border/60 bg-background"
+                  >
+                    {thumbnailContent}
+                  </a>
+                ) : (
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-border/60 bg-background">
+                    {thumbnailContent}
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} on GitHub`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-suit/60 hover:text-foreground"
+                )}
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span className="font-mono text-[10px] text-suit">
+                        {project.subtitle}
+                      </span>
+                      <h3 className="mt-1 text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-suit-light">
+                        {project.title}
+                      </h3>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} on GitHub`}
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-suit/60 hover:text-foreground"
+                        >
+                          <Github className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} live site`}
+                          className="flex h-8 w-8 items-center justify-center rounded-full bg-suit text-background transition-colors hover:bg-suit-light"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[11px] text-muted-foreground/80"
                       >
-                        <Github className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} live site`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-suit text-background transition-colors hover:bg-suit-light"
-                      >
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    )}
+                        #{tag.toLowerCase().replace(/\s+/g, "")}
+                      </span>
+                    ))}
                   </div>
                 </div>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                  {project.description}
-                </p>
-
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[11px] text-muted-foreground/80"
-                    >
-                      #{tag.toLowerCase().replace(/\s+/g, "")}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
