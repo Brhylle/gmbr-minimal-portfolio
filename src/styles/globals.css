@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    /* Portrait-derived studio palette */
+    --background: 214 26% 7%;        /* #0D1117 - Deep studio obsidian */
+    --surface: 214 23% 10%;          /* #141A22 - Mottled slate backdrop */
+    --surface-elevated: 213 22% 14%; /* #1C242E - Soft lifted slate */
+    --foreground: 216 20% 94%;       /* #EDF0F4 - Crisp shirt collar ivory */
+    --card: 214 23% 10%;
+    --card-foreground: 216 20% 94%;
+    --popover: 214 23% 10%;
+    --popover-foreground: 216 20% 94%;
+    --primary: 209 35% 58%;          /* #6D94B8 - Steel-blue suit jacket */
+    --primary-foreground: 214 26% 7%;
+    --secondary: 217 38% 18%;        /* #1D2A40 - Midnight tie navy */
+    --secondary-foreground: 216 20% 94%;
+    --muted: 214 20% 13%;
+    --muted-foreground: 213 15% 60%; /* #8A98A9 - Cool slate gray */
+    --accent: 38 42% 60%;            /* #C6A46C - Warm watch brass */
+    --accent-foreground: 214 26% 7%;
+    --border: 213 20% 17%;           /* #232D38 - Subtle hairline border */
+    --input: 213 20% 17%;
+    --ring: 209 35% 58%;
+    --radius: 0.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0d1117;
+    color: #edf0f4;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(109, 148, 184, 0.32);
+    color: #edf0f4;
+  }
+}
+
+/* Seamless edge feathering for the studio portrait */
+.portrait-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 82% at 50% 44%,
+    #000 54%,
+    rgba(0, 0, 0, 0.72) 72%,
+    rgba(0, 0, 0, 0.2) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 74% 82% at 50% 44%,
+    #000 54%,
+    rgba(0, 0, 0, 0.72) 72%,
+    rgba(0, 0, 0, 0.2) 88%,
+    transparent 100%
+  );
+}
+
+/* Subtle film grain to match studio backdrop texture */
+.studio-grain {
+  background-image: radial-gradient(rgba(237, 240, 244, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
