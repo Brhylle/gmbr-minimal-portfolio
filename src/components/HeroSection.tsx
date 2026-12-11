@@ -4,22 +4,22 @@ import { ArrowDownRight, Check, FileText } from "lucide-react";
 
 const ROLES = [
   {
-    title: "Developer",
+    title: "Software Developer",
     statement:
       "Building clean, fast web applications and thoughtful digital portfolios without unnecessary complexity.",
   },
   {
-    title: "Designer",
+    title: "Graphic Designer",
     statement:
       "Crafting cohesive visual systems rooted in color theory, typography, and disciplined minimalism.",
   },
   {
-    title: "AI Practitioner",
+    title: "AI Data Operations",
     statement:
       "Architecting computer vision pipelines and human-in-the-loop multimodal datasets with precision.",
   },
   {
-    title: "Editor",
+    title: "Video Editor",
     statement:
       "Shaping narrative pacing and visual polish so every frame communicates with clarity.",
   },
@@ -233,7 +233,7 @@ export default function HeroSection() {
                 Focus
               </span>
               <span className="mt-0.5 block text-foreground/80">
-                Web Engineering &amp; AI Ops
+                Software Engineering &amp; AI Ops
               </span>
             </div>
             <div className="text-right">
