@@ -62,7 +62,7 @@ export default function ContactSection() {
 
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
             Open for collaborations, freelance projects, or a quick conversation
-            about engineering and design.
+            about engineering, design and AI.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
