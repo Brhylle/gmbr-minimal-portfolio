@@ -4,13 +4,13 @@ const EXPERIENCES = [
   {
     title: "AI Data Narrator",
     company: "Physical Intelligence · San Francisco, CA",
-    period: "Sep 2026 — Present",
+    period: "Sep 2026 — December 2026",
     current: true,
     highlights: [
       "Annotate and narrate multi-viewpoint robotic teleoperation datasets to train Vision-Language-Action (VLA) models using frame-accurate temporal segmentation (mm:ss:ms).",
       "Implemented a 15-minute micro-pacing and forecasting workflow that boosted hourly output by ~60%—scaling from 28–33 to 46–52 markers/hr (surpassing the 40/hr target) while maintaining 93.34% QA accuracy.",
     ],
-    technologies: ["AI Ops", "VLA Datasets", "Temporal Annotation", "Human-in-the-Loop QA", "Robotics", "Rippling"],
+    technologies: ["AI Ops", "VLA Datasets", "Temporal Annotation", "Human-in-the-Loop QA", "Robotics"],
   },
   {
     title: "Customer Service Representative",
