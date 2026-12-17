@@ -56,13 +56,15 @@ const SKILL_GROUPS = [
       "Jira",
       "Slack",
       "Rippling",
+      "Wise",
+      "PayPal",
+      "Asana",
     ],
   },
   {
     category: "Automation & Media",
     items: [
       "Zapier",
-      "Google App Script",
       "Canva",
       "Adobe Photoshop",
       "PowerPoint",
